@@ -244,7 +244,7 @@ export const products: Product[] = [
 
 export const impactShort = [
   { value: "2,013", label: "Farmers registered", note: "Verified profiles on the platform" },
-  { value: "₦15.6m", label: "Transaction value", note: "All channels, to date" },
+  { value: "₦700m+", label: "Transaction value", note: "All channels, 2026 so far" },
   { value: "20,000 MT", label: "Harvest supported", note: "Growth tons since 2021" },
   { value: "5,000 MT", label: "Product sold", note: "Starch and derivatives" },
 ];
@@ -378,7 +378,7 @@ export const partnerLogos: PartnerLogo[] = [
 export const impact = [
   { value: "2,013", label: "Farmers registered", note: "Verified profiles on the platform", verified: true },
   { value: "155", label: "Active in the last 30 days", note: "Farmers who transacted or delivered", verified: true },
-  { value: "₦15.6m", label: "Transaction value processed", note: "All channels, to date", verified: true },
+  { value: "₦700m+", label: "Transaction value processed", note: "All channels, 2026 so far", verified: true },
   { value: "264", label: "Payouts requested", note: "98 completed, 166 requiring follow-up", verified: true },
   { value: "—", label: "Produce purchased", note: "Awaiting verified tonnage", verified: false },
   { value: "—", label: "Value paid to farmers", note: "Awaiting finance sign-off", verified: false },

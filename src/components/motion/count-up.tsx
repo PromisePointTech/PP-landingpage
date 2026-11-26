@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 import { animate, useInView, useReducedMotion } from "motion/react";
 
-// "2,013", "155", "₦15.6m", "20,000 MT", "0 MB" count up; "*347*319#",
+// "2,013", "155", "₦700m+", "20,000 MT", "0 MB" count up; "*347*319#",
 // "FSSC 6.0V" and "—" are not quantities and render as written.
-const QUANTITY = /^(₦?)(\d[\d,]*(?:\.\d+)?)(\s?[A-Za-z%]*)$/;
+const QUANTITY = /^(₦?)(\d[\d,]*(?:\.\d+)?)(\s?[A-Za-z%]*\+?)$/;
 
 function format(n: number, decimals: number, grouped: boolean) {
   return n.toLocaleString("en-NG", {
