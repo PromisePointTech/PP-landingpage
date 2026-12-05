@@ -414,6 +414,8 @@ export type LegalDoc = {
   scope: string;
   intro: string;
   foot: string;
+  /** Overrides legalUpdated for a document changed on its own. */
+  updated?: string;
   sections: LegalSection[];
 };
 
@@ -434,7 +436,8 @@ export const legalDocs: LegalDoc[] = [
     scope: "Nigeria Data Protection Act 2023",
     intro:
       "How Promise Point General Trading Nigeria Limited collects, uses and protects the information of farmers, buyers, partners and anyone who contacts us.",
-    foot: "This policy applies to our USSD service on *347*319#, our AI voice assistant on +234 201 700 1183, our field registration, this website and our produce trading operations.",
+    updated: "December 2026",
+    foot: "This policy applies to our USSD service on *347*319#, our AI voice assistant on +234 201 700 1183, the FarmConnect mobile app, our field registration, this website and our produce trading operations.",
     sections: [
       S("01", "Who we are", [
         "Promise Point General Trading Nigeria Limited is an agricultural trading and agrifintech company registered in Nigeria, with operations at KM 3, Itapaji-Iyemero Road, Ikole Local Government, Ekiti State. For the purposes of data protection law we are the data controller for the information described in this policy.",
@@ -469,6 +472,23 @@ export const legalDocs: LegalDoc[] = [
       ]),
       S(
         "05",
+        "The FarmConnect app",
+        [
+          "FarmConnect is our mobile app for iPhone and Android. It uses the information below only for the purpose given. It asks your permission before it uses your location, camera, photos or notifications, and you can refuse any of them and still use the rest of the app.",
+          "You can close your account from inside the app: open Me, then Close account. You can also ask us to delete your information, as described in section 08.",
+        ],
+        [
+          "Account and identity: your name, phone number, date of birth and BVN or NIN, to open your account and confirm who you are with our licensed partners.",
+          "Location, only while the app is open: your position sets the pickup point when you book a pickup. In driver mode, while you are online or on a trip, your position is shared about every 15 seconds so the farmer can see where their driver is. Only the latest position is kept.",
+          "Camera and photos: only the pictures you choose to take or add, of your produce or of a load for a pickup.",
+          "Face ID and fingerprint: checked by your phone. We never receive your face or fingerprint data.",
+          "Notifications: delivered through OneSignal, which receives your phone's notification token and a random identifier we create, not your name or phone number.",
+          "Device: your phone's name and model, so you can see where your account is signed in and sign other devices out.",
+          "No advertising: the app shows no adverts and contains no third-party advertising or tracking tools.",
+        ],
+      ),
+      S(
+        "06",
         "Sharing with financial and trading partners",
         [
           "Financial accounts and regulated payment services are provided through licensed financial partners. Promise Point is not a bank, does not hold customer deposits and does not provide regulated financial services independently.",
@@ -481,11 +501,11 @@ export const legalDocs: LegalDoc[] = [
           "Regulators, auditors and law enforcement, where we are legally required to disclose.",
         ],
       ),
-      S("06", "Storage and how long we keep it", [
+      S("07", "Storage and how long we keep it", [
         "Records are held on access-controlled systems in Nigeria or with processors who meet the transfer conditions of the Nigeria Data Protection Act. Transaction and payment records are kept for the period required by financial and tax law. Registration records are kept for as long as you remain in the network, and afterwards only where a legal obligation requires it.",
       ]),
       S(
-        "07",
+        "08",
         "Your rights",
         ["You may exercise any of the rights below free of charge by contacting us. We respond within 30 days and will tell you if we need longer."],
         [
@@ -496,13 +516,13 @@ export const legalDocs: LegalDoc[] = [
           "Object to a decision made about you by automated means and ask for a human review.",
         ],
       ),
-      S("08", "Consent that works without literacy", [
+      S("09", "Consent that works without literacy", [
         "Many farmers in our network do not read. Consent is therefore taken in the language the farmer speaks, in the presence of a field agent, and is confirmed on the handset by the farmer's own PIN. The farmer keeps a printed receipt of the registration. A farmer may withdraw consent at any time by dialling the short code or telling any field agent.",
       ]),
-      S("09", "Children", [
+      S("10", "Children", [
         "We register student farmers under a school or cooperative programme. Where a registrant is under 18, participation requires the consent of a parent, guardian or the responsible institution, and no financial product is issued in that person's name.",
       ]),
-      S("10", "Changes and contact", [
+      S("11", "Changes and contact", [
         "When this policy changes we publish the new version here and, where the change is material, notify registered farmers through the USSD channel. To ask a question, make a request or raise a concern, write to info@promisepointgtnl.com or call 07020479821.",
       ]),
     ],

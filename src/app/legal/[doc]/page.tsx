@@ -43,7 +43,7 @@ export default async function LegalPage({ params }: PageProps<"/legal/[doc]">) {
             {doc.intro}
           </p>
           <div className="mt-[22px] flex animate-rise flex-wrap gap-2.5 text-[12.5px] font-bold tracking-[0.06em] uppercase [animation-delay:240ms]">
-            <span className="rounded-full bg-gold-soft px-[13px] py-[7px] text-gold-ink">Last updated {legalUpdated}</span>
+            <span className="rounded-full bg-gold-soft px-[13px] py-[7px] text-gold-ink">Last updated {doc.updated ?? legalUpdated}</span>
             <span className="rounded-full bg-[#edf2ea] px-[13px] py-[7px] text-[#3b6b4a]">{doc.scope}</span>
           </div>
         </div>
