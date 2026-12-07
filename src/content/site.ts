@@ -437,7 +437,7 @@ export const legalDocs: LegalDoc[] = [
     intro:
       "How Promise Point General Trading Nigeria Limited collects, uses and protects the information of farmers, buyers, partners and anyone who contacts us.",
     updated: "December 2026",
-    foot: "This policy applies to our USSD service on *347*319#, our AI voice assistant on +234 201 700 1183, the FarmConnect mobile app, our field registration, this website and our produce trading operations.",
+    foot: "This policy applies to our USSD service on *347*319#, our AI voice assistant on +234 201 700 1183, the Afrivance mobile app (formerly FarmConnect), our field registration, this website and our produce trading operations.",
     sections: [
       S("01", "Who we are", [
         "Promise Point General Trading Nigeria Limited is an agricultural trading and agrifintech company registered in Nigeria, with operations at KM 3, Itapaji-Iyemero Road, Ikole Local Government, Ekiti State. For the purposes of data protection law we are the data controller for the information described in this policy.",
@@ -472,9 +472,9 @@ export const legalDocs: LegalDoc[] = [
       ]),
       S(
         "05",
-        "The FarmConnect app",
+        "The Afrivance app",
         [
-          "FarmConnect is our mobile app for iPhone and Android. It uses the information below only for the purpose given. It asks your permission before it uses your location, camera, photos or notifications, and you can refuse any of them and still use the rest of the app.",
+          "Afrivance, formerly called FarmConnect, is our mobile app for iPhone and Android (Android package ng.afrivance.app). It uses the information below only for the purpose given. It asks your permission before it uses your location, camera, photos or notifications, and you can refuse any of them and still use the rest of the app.",
           "You can close your account from inside the app: open Me, then Close account. You can also ask us to delete your information, as described in section 08.",
         ],
         [
