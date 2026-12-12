@@ -408,7 +408,7 @@ export const contactMethods = [
 type LegalSection = { n: string; title: string; paras: string[]; bullets?: string[] };
 
 export type LegalDoc = {
-  slug: "privacy" | "terms" | "data-protection" | "complaints";
+  slug: "privacy" | "terms" | "data-protection" | "complaints" | "delete-account";
   label: string;
   title: string;
   scope: string;
@@ -416,6 +416,8 @@ export type LegalDoc = {
   foot: string;
   /** Overrides legalUpdated for a document changed on its own. */
   updated?: string;
+  /** A button under the heading, with a line beside it (e.g. another way to do the same thing). */
+  action?: { label: string; href: string; note: string };
   sections: LegalSection[];
 };
 
@@ -427,6 +429,9 @@ const S = (n: string, title: string, paras: string[], bullets?: string[]): Legal
 });
 
 export const legalUpdated = "September 2026";
+
+/** Opens an email to us with an account deletion request already filled in. */
+const deletionRequestMail = `mailto:${site.email}?subject=${encodeURIComponent("Delete my Afrivance account")}&body=${encodeURIComponent("Please close my Afrivance account and delete my information.\n\nFull name:\nPhone number on the account:\n")}`;
 
 export const legalDocs: LegalDoc[] = [
   {
@@ -683,6 +688,77 @@ export const legalDocs: LegalDoc[] = [
       ]),
       S("08", "Reporting anonymously", [
         "You can report a concern without giving your name, by phone or in writing. An anonymous report is investigated on the same terms, though we may be limited in what we can confirm back to you.",
+      ]),
+    ],
+  },
+  {
+    slug: "delete-account",
+    label: "Delete your account",
+    title: "Delete your Afrivance account",
+    scope: "Afrivance app, formerly FarmConnect",
+    intro:
+      "How to ask us to close your Afrivance account and delete your information, what we delete, and what the law requires us to keep.",
+    updated: "December 2026",
+    action: {
+      label: "Email a deletion request",
+      href: deletionRequestMail,
+      note: "Or call 0816 347 1359. You don’t need the app to ask.",
+    },
+    foot: "This page covers deleting an account in the Afrivance app, which was called FarmConnect before. For everything else about your information, read our Privacy Policy.",
+    sections: [
+      S("01", "Who can use this page", [
+        "Anyone with an account in the Afrivance app for iPhone or Android, including accounts opened when the app was called FarmConnect. It deletes your personal account. If you also use Afrivance through a cooperative or business, that organisation’s own account stays open.",
+      ]),
+      S(
+        "02",
+        "How to ask",
+        ["Use whichever way is easiest. You don’t need the app installed to ask by email or phone."],
+        [
+          "By email: write to info@promisepointgtnl.com with the subject “Delete my Afrivance account”. Include your full name and the phone number on the account.",
+          "By phone: call 0816 347 1359 and say you want your account deleted.",
+          "In the app: open Me, then Close account. Confirm with your PIN and the code we text you. The account closes at the end of the cooling-off period shown in the app, and you can cancel before then. Closing it this way also asks us to delete your information.",
+        ],
+      ),
+      S("03", "Checking it’s you", [
+        "Before we act on an email or phone request, we confirm it with the phone number on the account, so nobody else can delete your account. We will never ask for your PIN.",
+      ]),
+      S(
+        "04",
+        "Before the account can close",
+        ["The account closes once nothing is still owed to it or by it. If something is left, we tell you what it is and how to clear it."],
+        [
+          "Your balance is ₦0. Send any money to your bank first.",
+          "Your savings plans are empty.",
+          "No loan of yours is still running, and none you guarantee for someone else.",
+          "No payment is still in progress and no money is on hold.",
+          "No stop has been placed on the account, for example while a payment is being investigated.",
+        ],
+      ),
+      S(
+        "05",
+        "What we delete",
+        ["Within 30 days of your account closing, we delete:"],
+        [
+          "Your PIN, your sign-in sessions and the list of phones you’ve signed in on.",
+          "Your notification and app settings, such as language, and the random ID we use to send you notifications.",
+          "Photos you added and any location we hold for you.",
+        ],
+      ),
+      S(
+        "06",
+        "What we keep, and for how long",
+        [
+          "Nigerian anti-money-laundering rules require us to keep records of who our customers are and the money they moved for at least five years after an account closes. We keep the records below for that period, use them only to meet our legal obligations or settle a dispute, and then delete them.",
+        ],
+        [
+          "Your name, phone number, date of birth and the result of your BVN or NIN check.",
+          "Your transactions and statements: transfers, bills, airtime and data, savings, loans and fees.",
+          "Records of produce you sold or had picked up, which the cooperative or buyer you traded with also holds.",
+          "Complaints you raised and the record of your deletion request.",
+        ],
+      ),
+      S("07", "How long it takes", [
+        "We reply to every request within 30 days and tell you when your account has closed and your information has been deleted. If the account can’t close yet, we tell you what is left to do.",
       ]),
     ],
   },

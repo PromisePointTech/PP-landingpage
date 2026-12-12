@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { LegalNav } from "@/components/legal-nav";
 import { Reveal } from "@/components/motion/reveal";
 import { PageTransition } from "@/components/page-transition";
+import { ButtonLink } from "@/components/ui/button-link";
 import { legalDocs, legalUpdated, site } from "@/content/site";
 
 export const dynamicParams = false;
@@ -46,6 +47,14 @@ export default async function LegalPage({ params }: PageProps<"/legal/[doc]">) {
             <span className="rounded-full bg-gold-soft px-[13px] py-[7px] text-gold-ink">Last updated {doc.updated ?? legalUpdated}</span>
             <span className="rounded-full bg-[#edf2ea] px-[13px] py-[7px] text-[#3b6b4a]">{doc.scope}</span>
           </div>
+          {doc.action && (
+            <div className="mt-7 flex animate-rise flex-wrap items-center gap-x-5 gap-y-3 pb-5 [animation-delay:320ms]">
+              <ButtonLink href={doc.action.href} arrow>
+                {doc.action.label}
+              </ButtonLink>
+              <p className="text-[15px] leading-[1.6] text-moss">{doc.action.note}</p>
+            </div>
+          )}
         </div>
       </section>
 
